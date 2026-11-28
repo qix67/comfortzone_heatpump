@@ -966,6 +966,12 @@ comfortzone_heatpump::PROCESSED_FRAME_TYPE czdec::process_frame(comfortzone_heat
 	dump_frame(cz_class, "RAW:");
 #endif
 
+#if HP_PROTOCOL == HP_PROTOCOL_1_7
+	if (czph->cmd == 'r' && !memcmp(czph->source, cz_class->heatpump_addr, 4) &&
+	    decode_read_v170(cz_class->comfortzone_status, *czph))
+		return comfortzone_heatpump::PFT_REPLY;
+#endif
+
 	while(kr_decoder[i].reg_name != NULL)
 	{
 		if(!memcmp(czph->reg_num, kr_decoder[i].reg_num, 9))
