@@ -16,10 +16,7 @@
   "repository":
   {
       "type": "git",
-      "dependencies": {
-    "FastCRC": "https://github.com/vinnyspb/FastCRC.git#c25258960e313a68237bf62db08770707955b82b"
-  },
-  "url": "https://github.com/qix67/comfortzone_heatpump"
+      "url": "https://github.com/qix67/comfortzone_heatpump"
   },
   "version": "1.4.1"
 }
