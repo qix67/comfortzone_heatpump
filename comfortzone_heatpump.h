@@ -82,6 +82,7 @@ class comfortzone_heatpump
 	bool set_hot_water_priority(uint8_t priority, int timeout = 5);	// 1 = low, 2 = normal, 3 = high (protocol 2.50 only)
 	bool acknowledge_alarm(uint16_t alarm_mask, int timeout = 5);	// alarm bits to acknowledge, e.g. CZ_ALARM_FILTER or comfortzone_status.alarm_pending_mask (protocol 2.50 only)
 	bool set_filter_days_left(uint16_t days, int timeout = 5);		// filter change countdown in days; writing the interval resets the filter alarm (protocol 2.50 only)
+	bool set_holiday_days(uint16_t days, int timeout = 5);			// holiday reduction in days, 0 = off (protocol 2.50 only)
 	bool set_filter_interval(uint16_t days, int timeout = 5);			// filter change interval in days (protocol 2.50 only)
 	bool set_heating_curve(float curve, int timeout = 5);				// heating curve, 0.0 to 25.5 in steps of 0.1 (protocol 2.50 only)
 
