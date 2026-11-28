@@ -790,6 +790,31 @@ bool comfortzone_heatpump::set_filter_days_left(uint16_t days, int timeout)
 	return push_result;
 }
 
+// Protocol 2.50 only. Holiday reduction ("Feriesaenkning") in days, 0 = off. 2-byte write, reply header checked only.
+bool comfortzone_heatpump::set_holiday_days(uint16_t days, int timeout)
+{
+	W_CMD cmd;
+	W_REPLY expected_reply;
+	czdec::KNOWN_REGISTER *kr = czdec::kr_craft_name_to_index(czcraft::KR_HOLIDAY_DAYS);
+
+	if(days > 365)
+	{
+		RETURN_MESSAGE("Invalid value, must be between 0 and 365");
+		return false;
+	}
+
+	if(kr == NULL)
+	{
+		RETURN_MESSAGE("czcraft::KR_HOLIDAY_DAYS not found");
+		return false;
+	}
+
+	czcraft::craft_w_cmd(this, &cmd, kr->reg_num, days);
+	czcraft::craft_w_reply(this, &expected_reply, kr->reg_num, 0);
+
+	return push_settings((byte*)&cmd, sizeof(cmd), (byte*)&expected_reply, sizeof(expected_reply), timeout, true);
+}
+
 bool comfortzone_heatpump::set_filter_interval(uint16_t days, int timeout)
 {
 	W_CMD cmd;
