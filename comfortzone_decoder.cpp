@@ -875,6 +875,8 @@ reply 41 44 44 52 07 8A 65 6F DE 02 17 77 01 02 03 04 0B 09 81 17 00 6C C0  => 1
 		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x10, 0x00, 0x36, 0x04}, czcraft::KR_UNCRAFTABLE, "Blocked frequency 5 (set)", czdec::cmd_r_generic, czdec::cmd_w_freq, czdec::reply_r_freq, czdec::reply_w_generic},	// 2 bytes, Hz * 10, reply 0x00
 		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x10, 0x00, 0x76, 0x05}, czcraft::KR_FILTER_INTERVAL, "Filter interval (set)", czdec::cmd_r_generic, czdec::cmd_w_time_days, czdec::reply_r_time_days, czdec::reply_w_generic},	// 2 bytes, days, reply 0x00
 		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x10, 0x00, 0xFD, 0x03}, czcraft::KR_FILTER_DAYS_LEFT, "Filter days left (set)", czdec::cmd_r_generic, czdec::cmd_w_time_days, czdec::reply_r_time_days, czdec::reply_w_generic},	// 2 bytes, days, reply 0x00. Writing 0 raises the filter alarm, writing the interval resets it
+		// 65 6F DE 02 D3 5E 41 44 44 52 18 57 01 02 03 04 0B 10 00 8E 02 - 01 00 xx  (holiday reduction 1 day; 02 00 = 2 days, 00 00 = off). Captured 2026-11-28
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x10, 0x00, 0x8E, 0x02}, czcraft::KR_HOLIDAY_DAYS, "Holiday reduction days (set)", czdec::cmd_r_generic, czdec::cmd_w_time_days, czdec::reply_r_time_days, czdec::reply_w_generic},	// 2 bytes, days, 0 = off. Panel: indoor temp -10 K, reheats the last day
 
 		// --- captured 2026-09-13 (change and revert on the panel). All four use the same registers, values and reply codes as
 		//     the older protocols, so the existing setters work unchanged on 2.50.

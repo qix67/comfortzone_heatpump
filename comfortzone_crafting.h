@@ -43,6 +43,7 @@ class czcraft
 		KR_FILTER_DAYS_LEFT,		// set the filter change countdown (2.50), parameter => days
 		KR_FILTER_INTERVAL,		// set the filter change interval (2.50), parameter => days
 		KR_HEATING_CURVE,			// set the heating curve (2.50), parameter => curve * 10 (54 = 5.4)
+		KR_HOLIDAY_DAYS,			// set holiday reduction (2.50), parameter => days (0 = off)
 	} KNOWN_REGISTER_CRAFT_NAME;
 
 	// craft a W_CMD packet
