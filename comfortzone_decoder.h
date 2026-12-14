@@ -99,6 +99,11 @@ class czdec
 	static void reply_r_status_24(comfortzone_heatpump *czhp, KNOWN_REGISTER *kr, R_REPLY *p);
 	static void reply_r_status_25(comfortzone_heatpump *czhp, KNOWN_REGISTER *kr, R_REPLY *p);
 
+	// protocol version 1.70
+#if HP_PROTOCOL == HP_PROTOCOL_1_7
+	static void reply_r_status_v170(comfortzone_heatpump *czhp, KNOWN_REGISTER *kr, R_REPLY *p);
+#endif
+
 	// protocol version 1.80
 	static void reply_r_status_v180_x58(comfortzone_heatpump *czhp, KNOWN_REGISTER *kr, R_REPLY *p);
 	static void reply_r_status_v180_x68(comfortzone_heatpump *czhp, KNOWN_REGISTER *kr, R_REPLY *p);
