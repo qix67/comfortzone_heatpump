@@ -45,8 +45,9 @@ It is possible to configure the library using comfortzone_config.h file.
 For EX50 protocol 1.70, compile the library with -DHP_PROTOCOL=170.
 The passive decoder reads temperatures, compressor frequency and power,
 energy/runtime counters, fan and temperature settings, hot water priority,
-and the fireplace and extra hot water flags. It handles short readbacks and
-overlapping panel polls. This version has no write register table for 1.70.
+and the fireplace and extra hot water flags. The register table covers
+observed panel polls and individual field addresses. Only complete fields
+from the configured pump are published. Writes are unsupported on 1.70.
 
 Defining DEBUG macro will enable the very verbose mode. All debug messages
 will be printed on the serial console set in OUTSER define.

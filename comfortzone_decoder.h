@@ -27,9 +27,6 @@ class czdec
 	static czdec::KNOWN_REGISTER* get_decoder_for_frame(CZ_PACKET_HEADER *czph);
 
 	// command and reply decoder
-#if HP_PROTOCOL == HP_PROTOCOL_1_7
-	static bool decode_read_v170(COMFORTZONE_STATUS &status, const CZ_PACKET_HEADER &frame);
-#endif
 	static void cmd_r_generic(comfortzone_heatpump *czhp, KNOWN_REGISTER *kr, R_CMD *p);
 	static void cmd_w_generic_2byte(comfortzone_heatpump *czhp, KNOWN_REGISTER *kr, W_CMD *p);
 	static void cmd_w_temp(comfortzone_heatpump *czhp, KNOWN_REGISTER *kr, W_CMD *p);
@@ -101,6 +98,11 @@ class czdec
 	static void reply_r_status_23(comfortzone_heatpump *czhp, KNOWN_REGISTER *kr, R_REPLY *p);
 	static void reply_r_status_24(comfortzone_heatpump *czhp, KNOWN_REGISTER *kr, R_REPLY *p);
 	static void reply_r_status_25(comfortzone_heatpump *czhp, KNOWN_REGISTER *kr, R_REPLY *p);
+
+	// protocol version 1.70
+#if HP_PROTOCOL == HP_PROTOCOL_1_7
+	static void reply_r_status_v170(comfortzone_heatpump *czhp, KNOWN_REGISTER *kr, R_REPLY *p);
+#endif
 
 	// protocol version 1.80
 	static void reply_r_status_v180_x58(comfortzone_heatpump *czhp, KNOWN_REGISTER *kr, R_REPLY *p);

@@ -79,6 +79,50 @@ static czdec::KNOWN_REGISTER kr_decoder[] =
 
 #endif
 
+#if HP_PROTOCOL == HP_PROTOCOL_1_7
+		// EX50 panel polls and direct reads of individual fields. No write commands.
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x00, 0x00, 0x00}, czcraft::KR_UNCRAFTABLE, "Priority settings", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x00, 0x0E, 0x00}, czcraft::KR_UNCRAFTABLE, "Hot water priority", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x00, 0x14, 0x02}, czcraft::KR_UNCRAFTABLE, "Heating settings", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x00, 0x9D, 0x02}, czcraft::KR_UNCRAFTABLE, "Room heating settings", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x00, 0xA6, 0x02}, czcraft::KR_UNCRAFTABLE, "Room heating setpoint", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x00, 0xC6, 0x02}, czcraft::KR_UNCRAFTABLE, "Hot water settings", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x00, 0x20, 0x03}, czcraft::KR_UNCRAFTABLE, "Hot water settings", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x00, 0x73, 0x03}, czcraft::KR_UNCRAFTABLE, "Hot water setpoint", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x00, 0x77, 0x03}, czcraft::KR_UNCRAFTABLE, "Ventilation settings", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x00, 0xD2, 0x03}, czcraft::KR_UNCRAFTABLE, "Ventilation settings", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x00, 0xFA, 0x03}, czcraft::KR_UNCRAFTABLE, "Fan speed", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x00, 0x19, 0x04}, czcraft::KR_UNCRAFTABLE, "Days until filter change", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x00, 0x00}, czcraft::KR_UNCRAFTABLE, "Mode flags and temperatures", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x04, 0x00}, czcraft::KR_UNCRAFTABLE, "Mode flags and temperatures", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x13, 0x00}, czcraft::KR_UNCRAFTABLE, "Fireplace mode", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x17, 0x00}, czcraft::KR_UNCRAFTABLE, "Extra hot water", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x32, 0x00}, czcraft::KR_UNCRAFTABLE, "TE0", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x34, 0x00}, czcraft::KR_UNCRAFTABLE, "TE1", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x36, 0x00}, czcraft::KR_UNCRAFTABLE, "TE2", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x38, 0x00}, czcraft::KR_UNCRAFTABLE, "TE3", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x3A, 0x00}, czcraft::KR_UNCRAFTABLE, "TE4", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x3C, 0x00}, czcraft::KR_UNCRAFTABLE, "TE5", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x3E, 0x00}, czcraft::KR_UNCRAFTABLE, "TE6", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x40, 0x00}, czcraft::KR_UNCRAFTABLE, "TE7", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x62, 0x00}, czcraft::KR_UNCRAFTABLE, "TE24", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0xB4, 0x02}, czcraft::KR_UNCRAFTABLE, "Compressor and power", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0xC7, 0x02}, czcraft::KR_UNCRAFTABLE, "Compressor and power", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0xE9, 0x02}, czcraft::KR_UNCRAFTABLE, "Compressor frequency", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x13, 0x03}, czcraft::KR_UNCRAFTABLE, "Compressor power", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x15, 0x03}, czcraft::KR_UNCRAFTABLE, "Additional power", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x19, 0x03}, czcraft::KR_UNCRAFTABLE, "Total power", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x01, 0x21, 0x03}, czcraft::KR_UNCRAFTABLE, "Compressor input power", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x05, 0x00, 0x00}, czcraft::KR_UNCRAFTABLE, "Lifetime counters", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x05, 0x2C, 0x00}, czcraft::KR_UNCRAFTABLE, "Energy and runtime", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x05, 0x30, 0x00}, czcraft::KR_UNCRAFTABLE, "Additional energy", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x05, 0x34, 0x00}, czcraft::KR_UNCRAFTABLE, "Hot water energy", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x05, 0x38, 0x00}, czcraft::KR_UNCRAFTABLE, "Compressor runtime", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+		{ {0x01, 0x02, 0x03, 0x04, 0x0B, 0x08, 0x05, 0x3C, 0x00}, czcraft::KR_UNCRAFTABLE, "Total runtime", czdec::cmd_r_generic, czdec::empty, czdec::reply_r_status_v170, czdec::empty},
+#endif
+
 #if HP_PROTOCOL == HP_PROTOCOL_1_8
 // status frame
 // not changed when hot water settings are modified
@@ -964,12 +1008,6 @@ comfortzone_heatpump::PROCESSED_FRAME_TYPE czdec::process_frame(comfortzone_heat
 #ifdef DEBUG
 	// one uniform hex line per frame so captures can be replayed and analysed (see tools/)
 	dump_frame(cz_class, "RAW:");
-#endif
-
-#if HP_PROTOCOL == HP_PROTOCOL_1_7
-	if (czph->cmd == 'r' && !memcmp(czph->source, cz_class->heatpump_addr, 4) &&
-	    decode_read_v170(cz_class->comfortzone_status, *czph))
-		return comfortzone_heatpump::PFT_REPLY;
 #endif
 
 	while(kr_decoder[i].reg_name != NULL)
